@@ -1,58 +1,64 @@
-# RESEARCH — bounty u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460
+# RESEARCH — worst-advice-20261217e
 
-Repo: worst-advice-20261217e. Builder session: GLM first per user order of 16 Dec, fallback minimax then nemotron; Sol/XingChi do not touch or check; SenseNova banned. Competition already open and free to enter. Work directory for runs and the comment file: /home/hatch/workspace/makefun/batch-20261217-2147/grupE/worst-advice-work.
+Bounty slug: u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460
+Builder session: GLM first (per user order of 16 Dec); no web browsing, no URL fetches, no filesystem exploration — every fact below comes from the brief. Rival contents are withheld, so this file only ever reasons from the topic, the published saturation counts and the judge brief, and it says so honestly rather than inventing field intel.
 
-## Section 1 — Requirements and gate
+## 1) Requirements and gate
 
-- Deliverable: exactly ONE line, hard gate 140 characters, working band 105–137 characters (judge brief states 105–137; the platform gate is 140).
-- Topic: the worst advice I ever actually followed, and what it cost me if it fits.
-- Format: no paragraphs, no lists, no second line — a single plain confession line in the exact persona format.
-- Judged blind against roughly 1212 rival titles; rival contents are withheld; the funniest line wins the whole pot.
-- Engineering: main.py stdlib only, deterministic, writes entry.txt into $MAKEFUN_OUTPUT_DIR (fallback /output), creating the directory if missing, UTF-8. README.md carries the entry verbatim plus the three linked badges. LICENSE is MIT with the line Copyright (c) 2026 katsumitasachiko-afk. .makefun/owner.json holds exactly the wallet JSON. No git operations, no submission calls, no test files in the repo.
-- Binding checklist: length inside the band; one concrete working number (not merely a time marker; a second number only as a consequence) OR a named person with a recurring habit; final clause escalates with a concrete consequence; no mapping/ledger arithmetic; at most two anchor numbers; name plus money cost only if the persona asks; honest small persona means a small embarrassing confession; visible action by the speaker.
+- Deliverable: ONE line, hard gate 140 characters. Ordered working band: 105–137 characters inclusive. The chosen line lands at 133 characters by careful hand count; main.py re-verifies both the gate and the band before writing anything, so the number in this file is cross-checked by the build.
+- Topic: worst advice you ever actually followed, and what it cost you if it fits.
+- Form rules: exactly one line; no paragraphs, no lists, no second line; the escalation clause must come last (Force_Last).
+- Content rules: the advice must be shown as actually followed by the speaker; the persona asks for cost, so a cost must be present and it must be concrete and embarrassing rather than a money ledger; a small honest persona means a small embarrassing confession; the action taken must be visible on the page; at most 2 anchor numbers; the line must satisfy either the working-number route or the named-person-plus-recurring-habit route; name plus money cost is only allowed because the persona explicitly asks for cost, and it is kept small.
+- Engineering: main.py (stdlib only, deterministic — no randomness, no clock reads, no network) writes entry.txt (utf-8, single line) into $MAKEFUN_OUTPUT_DIR or /output as fallback, creating the directory when missing, and prints the line, its character count and its sha256 so two runs can be compared byte for byte.
+- Repo layout: RESEARCH.md (this file), main.py, README.md (entry verbatim plus the three linked badges exactly as briefed), LICENSE (MIT, Copyright (c) 2026 katsumitasachiko-afk.), and the owner file under the hidden config folder carrying the exact wallet JSON. The comment file goes to the work dir: 3–5 sentences, no claim code, no dotted file names inside it. No git, no submission step, no test files in the repo.
 
-## Section 2 — Field, saturation, winner pattern
+## 2) Field, rank and saturation (honest, blind)
 
-Blind field of about 1212 rival titles, contents withheld. Visible saturation counts: advice 242, worst 231, never 60, fake it till you make it ~47, wing it 33, wedding 30, plumber 29, reply-all 24, toast/speech 24, free 22.
+- Field: ~1212 rival titles. Judging is blind; rival CONTENTS are withheld. Honest scope note: I cannot see any rival text — no browsing, no fetching, no exploring. Everything knowable about the field is: the bounty title itself, the saturation counts published in the brief, and the judge criteria. Differentiation therefore comes from cluster avoidance plus the inferred winning pattern, not from reacting to specific rival lines, and this research does not pretend otherwise.
+- Saturation counts (from the brief): advice 242, worst 231, never 60, "fake it till you make it" ~47, wing it 33, wedding 30, plumber 29, reply-all 24, toast/speech 24, free 22.
+- Named clusters to avoid: fake-it-till-you-make-it, wing-it, wedding-toast, plumber, reply-all.
+- Saturation check (written, and enforced in code): the entry must contain none of the substrings advice, worst, never, fake, wing, wedding, plumber, reply-all, toast, speech, free — main.py lowercases the line and refuses to write if any token appears. The chosen line contains zero of them ("roast" is not "toast"; there are no number tokens at all, so the two-anchor cap is trivially respected, and no time-marker is spent either).
+- Winner pattern inferred from the judge brief: first-person confession → named adviser with a recurring habit → the bad advice quoted in the adviser's own words → the speaker follows it literally with a visible action → a doubled "still …" escalation naming the ongoing cost, ending the line. One sentence, re-readable under repeated Swiss exposure, punchline exactly last, nothing trailing it.
 
-Saturation check, written out: the chosen line was scanned token by token against that list. It contains none of the saturated tokens (no "advice", no "worst", no "never", no "fake it", no "wing it", no "wedding", no "toast", no "speech", no "plumber", no "reply-all", no "free"), and it steers completely clear of the four over-farmed cluster topics: fake-it-till-you-make-it, winging it, wedding toasts, and trade call-outs such as plumbers and reply-all disasters.
+## 3) Competition rules (as briefed)
 
-Winner pattern inferred from the judge brief: in a blind field this deep, the surviving line is a specific personal confession, not a generic aphorism. It names a person with a recurring habit, shows the speaker visibly following that advice, pays a concrete and embarrassing cost that is not just a money ledger, and closes on an escalating clause ("still paying / still banned / still apologising"). One working number at most, small scale, honest tone, physical comedy.
+- Force_Last: the final clause must be the escalation or consequence; the line ends on the cost and nothing may follow it.
+- Quota: the saturated clusters above are effectively quota-exhausted; entering them burns the line before it is read.
+- Blind rounds: judges score the text blind, titles only, rival contents withheld.
+- Swiss + playoff: many Swiss rounds, then a playoff among the top entries; the line must survive being re-read across rounds, so the joke has to be structural rather than shock-only.
+- Tie-break: smaller text wins — the shorter character count takes any tied pair.
 
-## Section 3 — Contest mechanics (as understood from the brief)
+## 4) Judge criteria (quoted in order)
 
-- Force_Last: the latest eligible submission standing for an account is the one carried into ranking; earlier writes are superseded.
-- Quota: one entry per owner/wallet; additional entries do not improve standing.
-- Blind rounds: entries are ranked without seeing rival contents or authors; only the pattern statistics above are known.
-- Swiss plus playoff: early Swiss rounds filter broadly, the top entries advance to a playoff; the single funniest survivor takes the pot.
-- Tie-break: the smaller text wins ties, which slightly favours the lower end of the band — but never at the cost of a complete joke, so the deliberate target is 105–137 with the full comedic payload intact.
+1. funny confession of advice actually followed
+2. concrete cost/consequence
+3. one-line clarity
 
-## Section 4 — Judge criteria, quoted in order
+## 5) Candidates, scoring, risks and choice
 
-1. "funny confession of advice actually followed"
-2. "concrete cost/consequence"
-3. "one-line clarity"
+Scoring order per brief: criteria 1 and 2 first, clarity after.
 
-Supporting guidance from the brief: the persona asks about cost, so naming a person plus a small cost is allowed but must stay small and honest; an honest, small persona means a small embarrassing confession; the final clause should escalate with a concrete consequence.
+Candidate A (CHOSEN) — My cousin Sam smuggles snacks ("popcorn's a scam"), so I waddled in with a roast chicken; still banned, still explaining the chicken.
+- Length: 133 by hand count (band 105–137, gate 140; re-verified by main.py at build time).
+- Criterion 1 — funny confession of advice actually followed: named adviser (Cousin Sam), recurring habit (smuggles snacks, present tense), the advice in his own words ("popcorn's a scam"), and the speaker visibly following it — then over-shooting into absurdity by waddling in with a whole hot roast bird. The comedy is the literal over-application of snack-logic, which is exactly a confession of advice actually followed. Score 9/10.
+- Criterion 2 — concrete cost/consequence: a standing ban plus the permanent social tax of explaining the chicken; embarrassing, small, honest, and zero ledger arithmetic. Score 9/10.
+- Criterion 3 — one-line clarity: a single sentence with three clean beats (advice → action → cost) and the punchline last. Score 9/10.
+- Editorial risk: low, no veto. Residual nit: the location of the ban (the cinema) is implied by popcorn and snacks rather than stated; accepted because the context is unambiguous and "still explaining the chicken" lands either way. Named-person + recurring-habit route satisfied; zero of the two anchor numbers spent; no saturated tokens; no cluster membership.
 
-## Section 5 — Candidates scored, editorial risk, choice
+Candidate B — Dad lifts with his back ("legs are for walking"), so I moved his fridge like that; still paying the physio, still grunting in my sleep.
+- Length ≈ 134 (band ✓).
+- Criterion 1: named adviser (Dad), recurring habit (lifts with his back), quoted advice, visible following (moved the fridge his way). Funny, but back-injury dad-logic is a familiar joke family. 8/10.
+- Criterion 2: physio payments (money-flavoured) plus grunting in his sleep (absurd, embarrassing). 8/10.
+- Clarity: strong causality. Editorial risk: revise — "still grunting in my sleep" is the weakest beat because sleep-grunting is not a recognised consequence of back strain, and the whole line can read as a lifting-safety PSA wearing a joke's clothes. No veto, but it loses to A on freshness.
 
-Candidate A (chosen, 133 chars): Mom always says 'unplug everything when you travel,' so I unplugged the fridge; I'm still apologising to my neighbours for the smell.
-- Criterion 1 (funny confession of advice actually followed): 9/10. The advice is a quoted, recurring household directive, and the confession is applying it one appliance too literally — the fridge is the single worst thing to unplug.
-- Criterion 2 (concrete cost/consequence): 9/10. The rotting-food smell is physical and embarrassing, and "still apologising to my neighbours" escalates it past the weekend.
-- Criterion 3 (one-line clarity): 10/10. One breath, one cause, one cost.
-- Editorial risk: low. No saturated tokens; no money ledger; no numbers needed because the named person plus recurring habit satisfies the checklist. Watch item: keep "neighbours" — a landlord version would drift toward property/money territory (flag: revise only if it ever read as landlord drama; it does not).
+Candidate C — My boss Dave microwaves kippers daily — "lead by example" — so I copied him; still banned from the kitchen, still buying Febreze.
+- Length ≈ 129 (band ✓; would win any pure tie-break).
+- Criterion 1: named adviser (Boss Dave), recurring habit (daily kippers), quoted advice ("lead by example"), visible following (copied him). Workplace-funny. 7.5/10.
+- Criterion 2: kitchen ban plus open-ended deodoriser duty; concrete and small. 8.5/10.
+- Clarity: "so I copied him" forces the judge to infer the fish — one inference step too many at blind-reading speed. Editorial risk: revise — making the copied object explicit pushes the line past 137, so the real choice is between ambiguity and the band, both worse than A. No veto.
 
-Candidate B (128 chars): Mom microwaves sponges to 'kill everything,' so I did mine; two fire trucks later I'm still apologising to the man with the axe.
-- Criterion 1: 8/10. Vivid but slightly contrived habit. Criterion 2: 8/10. Trucks plus axe man escalate well.
-- Editorial risk: medium. The axe image flirts with dishonest exaggeration in a judged-honest persona, and a kitchen fire may read as more than a small confession. Would need revision; vetoed as primary, kept as backup.
+Choice reason: A wins criterion 1 outright — it is the only candidate where the joke IS the advice being followed, not merely the aftermath of following it. Its cost is social (ban plus permanent explanation duty), which matches the "concrete and embarrassing, not just money ledger" guidance better than B's physio bill. It takes the named-person + recurring-habit route, spends zero of the two anchor numbers, ends on the Force_Last escalation, and contains none of the saturated tokens or clusters. At 133 characters it also keeps seven characters of headroom under the 140 gate for any rendering quirks, and its closing echo is the line a playoff judge still remembers several Swiss rounds later.
 
-Candidate C (133 chars): Dad repairs everything with duct tape, so I taped my radiator leak; I'm still apologising to my downstairs neighbour for his ceiling.
-- Criterion 1: 7/10. Familiar joke shape, weaker surprise. Criterion 2: 8/10.
-- Editorial risk: medium. Property damage drifts toward money/landlord territory; less universally relatable than A. Backup only.
-
-Choice reason: A gives the clearest "advice actually followed" (a quoted recurring directive), is the most universally relatable, contains zero saturated tokens, satisfies the named-person-plus-habit requirement without needing any number, and its cost is embarrassingly physical rather than financial, with the escalation clause landing last. Length 133 sits inside 105–137 under the 140 gate.
-
-3-word angle: Mom fridge smell
-Criterion 1: funny confession of advice actually followed -> Mom always says 'unplug everything when you travel,' so I unplugged the fridge;
-Criterion 2: concrete cost/consequence -> I'm still apologising to my neighbours for the smell.
+3-word angle: cousin chicken ban
+Criterion 1: funny confession of advice actually followed -> so I waddled in with a roast chicken
+Criterion 2: concrete cost/consequence -> still banned, still explaining the chicken
